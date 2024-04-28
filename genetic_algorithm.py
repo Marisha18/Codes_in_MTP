@@ -237,7 +237,6 @@ def genetic_algorithm(pitching_arrays):
             #offsprings.append(mutated_child1)
             #offsprings.append(mutated_child2)
 
-            #yuvyyufviylfy
             for individual in [mutated_child1, mutated_child2]:
                 # convert binary y coordinate to floating point
                 individual_float = np.empty(individual.shape, dtype='U8')
