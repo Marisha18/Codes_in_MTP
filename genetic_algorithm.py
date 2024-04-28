@@ -205,12 +205,25 @@ def genetic_algorithm(pitching_arrays):
         # Select individuals based on fitness
         assumed_fitness_score = 0.6 
         '''get this checked'''
-        selected_individuals = [individual for individual in population if fitness_map[individual] >= 0.9 * assumed_fitness_score] ## store these separately
+        # Sort the population based on fitness scores in descending order
+        sorted_population = sorted(population, key=lambda x: fitness_map[x], reverse=True)
+        # Select the top three individuals
+        selected_individuals = sorted_population[:3]
         # Create a fitness map for selected individuals
         selected_fitness_map = {individual: fitness_map[individual] for individual in selected_individuals}
         # Save selected fitness map to a file
         with open('selected_fitness_map_gen_{:03d}.pkl'.format(generation+1), 'wb') as f:
             pickle.dump(selected_fitness_map, f)
+
+        # Check if the first individual in the sorted population meets the criteria
+        if fitness_map[sorted_population[0]] >= 0.9 * assumed_fitness_score:
+            best_individual = sorted_population[0]
+        else:
+            # If no suitable individual is found, select the one with the highest fitness score
+            best_individual = sorted_population[0]
+
+        # Return the best_individual
+        return best_individual
 
         # Perform crossover and mutation to generate offspring
         offsprings = []
